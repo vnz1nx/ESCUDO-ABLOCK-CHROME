@@ -1,0 +1,37 @@
+/* Filtros cosméticos para YouTube e YouTube Music.
+   Escopado com :not([data-escudo-paused="true"]) para permitir pausar por site instantaneamente. */
+
+html:not([data-escudo-paused="true"]) ytd-ad-slot-renderer,
+html:not([data-escudo-paused="true"]) ytd-in-feed-ad-layout-renderer,
+html:not([data-escudo-paused="true"]) ytd-banner-promo-renderer,
+html:not([data-escudo-paused="true"]) ytd-banner-promo-renderer-background,
+html:not([data-escudo-paused="true"]) ytd-promoted-sparkles-web-renderer,
+html:not([data-escudo-paused="true"]) ytd-promoted-sparkles-text-search-renderer,
+html:not([data-escudo-paused="true"]) ytd-promoted-video-renderer,
+html:not([data-escudo-paused="true"]) ytd-display-ad-renderer,
+html:not([data-escudo-paused="true"]) ytd-companion-slot-renderer,
+html:not([data-escudo-paused="true"]) ytd-action-companion-ad-renderer,
+html:not([data-escudo-paused="true"]) ytd-video-masthead-ad-v3-renderer,
+html:not([data-escudo-paused="true"]) ytd-primetime-promo-renderer,
+html:not([data-escudo-paused="true"]) ytd-statement-banner-renderer,
+html:not([data-escudo-paused="true"]) ytd-mealbar-promo-renderer,
+html:not([data-escudo-paused="true"]) ytd-merch-shelf-renderer,
+html:not([data-escudo-paused="true"]) #masthead-ad,
+html:not([data-escudo-paused="true"]) #player-ads,
+html:not([data-escudo-paused="true"]) #offer-module,
+html:not([data-escudo-paused="true"]) .ytp-ad-overlay-container,
+html:not([data-escudo-paused="true"]) .ytp-ad-overlay-slot,
+html:not([data-escudo-paused="true"]) .ytp-ad-text-overlay,
+html:not([data-escudo-paused="true"]) .ytp-ad-image-overlay,
+html:not([data-escudo-paused="true"]) .ytp-ad-message-container,
+html:not([data-escudo-paused="true"]) .ytd-ad-slot-renderer,
+html:not([data-escudo-paused="true"]) ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+html:not([data-escudo-paused="true"]) ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+html:not([data-escudo-paused="true"]) ytmusic-mealbar-promo-renderer,
+html:not([data-escudo-paused="true"]) ytmusic-statement-banner-renderer,
+html:not([data-escudo-paused="true"]) ytmusic-promo-banner-renderer,
+html:not([data-escudo-paused="true"]) .ytmusic-player-bar-ad-overlay,
+html:not([data-escudo-paused="true"]) tp-yt-paper-dialog:has(ytd-enforcement-message-view-model) {
+  display: none !important;
+  visibility: hidden !important;
+}

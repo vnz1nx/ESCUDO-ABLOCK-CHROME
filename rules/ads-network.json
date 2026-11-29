@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1001,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "adservice.google.com",
+        "adservice.google.com.br",
+        "2mdn.net",
+        "adsensecustomsearchads.com",
+        "pagead2.googleadservices.com"
+      ],
+      "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "media", "stylesheet", "ping", "other"]
+    }
+  },
+  {
+    "id": 1002,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "amazon-adsystem.com",
+        "aax.amazon-adsystem.com",
+        "criteo.com",
+        "criteo.net",
+        "adroll.com",
+        "pubmatic.com",
+        "rubiconproject.com",
+        "openx.net",
+        "adnxs.com",
+        "adnxs-simple.com",
+        "media.net",
+        "casalemedia.com",
+        "indexww.com",
+        "bidswitch.net",
+        "smartadserver.com",
+        "yieldmo.com",
+        "gumgum.com",
+        "adform.net",
+        "flashtalking.com",
+        "serving-sys.com",
+        "sizmek.com",
+        "spotxchange.com",
+        "spotx.tv",
+        "3lift.com",
+        "triplelift.com",
+        "sharethrough.com",
+        "sovrn.com",
+        "lijit.com",
+        "undertone.com",
+        "contextweb.com",
+        "pulsepoint.com",
+        "turn.com",
+        "mathtag.com",
+        "mediamath.com",
+        "advertising.com",
+        "adtechus.com",
+        "adtech.de",
+        "admixer.net",
+        "adsrvr.org",
+        "rlcdn.com",
+        "tapad.com",
+        "everesttech.net",
+        "bluekai.com",
+        "exelator.com",
+        "krxd.net",
+        "lotame.com",
+        "crwdcntrl.net"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "media", "stylesheet", "ping", "other"]
+    }
+  },
+  {
+    "id": 1003,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "propellerads.com",
+        "propu.sh",
+        "popads.net",
+        "popcash.net",
+        "hilltopads.net",
+        "adsterra.com",
+        "effectivegatecpm.com",
+        "highperformanceformat.com",
+        "topcreativeformat.com",
+        "profitabledisplaynetwork.com",
+        "exoclick.com",
+        "exosrv.com",
+        "realsrv.com",
+        "clickadu.com",
+        "admaven.com",
+        "monetag.com",
+        "alwingulla.com",
+        "onclicka.com",
+        "popmyads.com",
+        "adcash.com",
+        "acscdn.com",
+        "richpush.co",
+        "pushhouse.net",
+        "a-ads.com",
+        "adskeeper.com",
+        "adskeeper.co.uk",
+        "bidvertiser.com",
+        "infolinks.com",
+        "chitika.net",
+        "buysellads.com",
+        "carbonads.net",
+        "ethicalads.io"
+      ],
+      "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "media", "stylesheet", "ping", "other"]
+    }
+  },
+  {
+    "id": 1004,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "uol.com.br",
+        "glbimg.com"
+      ],
+      "urlFilter": "/ads/",
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 1005,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||ads.*",
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "sub_frame", "image", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 1006,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||adserver.*",
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "sub_frame", "image", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 1007,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "/pagead/js/adsbygoogle.js",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 1008,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "/gpt/pubads_impl_",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 1009,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "moatads.com",
+        "doubleverify.com",
+        "adsafeprotected.com",
+        "iasds01.com",
+        "innovid.com",
+        "fls-na.amazon.com",
+        "imrworldwide.com",
+        "fwmrm.net",
+        "freewheel.tv",
+        "springserve.com",
+        "connatix.com",
+        "primis.tech",
+        "anyclip.com",
+        "brid.tv",
+        "vidoomy.com",
+        "sunmedia.tv",
+        "seedtag.com",
+        "justpremium.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "media", "ping", "other"]
+    }
+  }
+]

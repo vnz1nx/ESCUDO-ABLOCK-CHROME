@@ -1,0 +1,64 @@
+/* Filtros cosméticos globais para banners laterais, anúncios fixos e widgets de clickbait.
+   Respeita data-escudo-paused="true" quando o site está pausado no popup. */
+
+/* Redes de anúncios e banners clássicos */
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) ins.adsbygoogle,
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) [id^="google_ads_iframe"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) [id^="div-gpt-ad"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) iframe[src*="doubleclick.net"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) iframe[src*="googlesyndication.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) iframe[src*="adnxs.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) iframe[src*="criteo.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) iframe[src*="amazon-adsystem.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) [data-ad-slot],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) [data-google-query-id],
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) .adsbygoogle,
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) .ad-banner,
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) .ad-sidebar,
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) .ad-sticky,
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) .sticky-ad,
+html:not([data-escudo-paused="true"]):not([data-escudo-ads="false"]) .floating-ad {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Widgets ao redor de sites que levam para outros sites (Taboola, Outbrain, MGID, Revcontent, etc.) */
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) [id^="taboola-"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .trc_related_container,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .trc_rbox,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .OUTBRAIN,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .ob-widget,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) [data-ob-template],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) [data-type="_mgwidget"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .mgbox,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) [id*="ScriptRoot"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) #rc-widget-container,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .rc-wc,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) [data-rc-widget],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .teads-inread,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .teads-ui-components-adchoices,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .zergnet-widget,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) [id^="zergnet-widget"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) .dianomi_context,
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) iframe[src*="taboola.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) iframe[src*="outbrain.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) iframe[src*="mgid.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) iframe[src*="revcontent.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) iframe[src*="adskeeper.com"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) a[href*="taboola.com/"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) a[href*="outbrain.com/"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) a[href*="mgid.com/"],
+html:not([data-escudo-paused="true"]):not([data-escudo-clickbait="false"]) a[href*="revcontent.com/"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}

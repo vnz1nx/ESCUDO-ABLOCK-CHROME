@@ -1,0 +1,117 @@
+[
+  {
+    "id": 2001,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "taboola.com",
+        "taboolasyndication.com",
+        "trc.taboola.com",
+        "cdn.taboola.com",
+        "outbrain.com",
+        "outbrainimg.com",
+        "widgets.outbrain.com",
+        "log.outbrainimg.com",
+        "mgid.com",
+        "jsc.mgid.com",
+        "servicer.mgid.com",
+        "revcontent.com",
+        "trends.revcontent.com",
+        "assets.revcontent.com",
+        "zergnet.com",
+        "dianomi.com",
+        "teads.tv",
+        "teads.com",
+        "ligatus.com",
+        "zemanta.com",
+        "plista.com",
+        "nativo.com",
+        "ntv.io",
+        "postrelease.com",
+        "adnow.com",
+        "content.ad",
+        "engageya.com",
+        "speakol.com",
+        "jubna.com",
+        "adblade.com",
+        "lockerdome.com",
+        "gemini.yahoo.com",
+        "yieldlab.net",
+        "outbrain.org"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "stylesheet", "ping", "other"]
+    }
+  },
+  {
+    "id": 2002,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "taboola.com",
+        "outbrain.com",
+        "mgid.com",
+        "revcontent.com",
+        "zergnet.com",
+        "adskeeper.com",
+        "adnow.com",
+        "propellerads.com",
+        "popads.net",
+        "popcash.net",
+        "adsterra.com",
+        "clickadu.com",
+        "admaven.com",
+        "monetag.com",
+        "onclicka.com"
+      ],
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 2003,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "tailtarget.com",
+        "navegg.com",
+        "navdmp.com",
+        "lomadee.com",
+        "awin1.com",
+        "afilio.com.br",
+        "zanox.com",
+        "hotwords.com",
+        "boo-box.com",
+        "ads.r7.com",
+        "pub.uol.com.br",
+        "tm.uol.com.br",
+        "me.jsuol.com.br",
+        "ads.globo.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "image", "ping"]
+    }
+  },
+  {
+    "id": 2004,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "popunder",
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "sub_frame"]
+    }
+  },
+  {
+    "id": 2005,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "/clicktrack",
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "xmlhttprequest", "ping", "sub_frame"]
+    }
+  }
+]

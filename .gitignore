@@ -1,0 +1,6 @@
+.agents/
+contexto.md
+_metadata/
+*.zip
+.DS_Store
+Thumbs.db

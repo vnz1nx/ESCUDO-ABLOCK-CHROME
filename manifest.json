@@ -1,0 +1,112 @@
+{
+  "manifest_version": 3,
+  "name": "Escudo AdBlock",
+  "version": "1.0.0",
+  "description": "Bloqueador de anúncios inspirado no Brave Shields para Chrome: bloqueia propagandas no YouTube, YouTube Music, banners laterais, widgets patrocinados e pop-ups.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Escudo AdBlock",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads_network",
+        "enabled": true,
+        "path": "rules/ads-network.json"
+      },
+      {
+        "id": "native_clickbait",
+        "enabled": true,
+        "path": "rules/native-clickbait.json"
+      },
+      {
+        "id": "youtube_ads",
+        "enabled": true,
+        "path": "rules/youtube-ads.json"
+      },
+      {
+        "id": "trackers",
+        "enabled": true,
+        "path": "rules/trackers.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*"
+      ],
+      "js": [
+        "content/youtube-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*"
+      ],
+      "css": [
+        "content/youtube-blocker.css"
+      ],
+      "js": [
+        "content/youtube-blocker.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*"
+      ],
+      "js": [
+        "content/popup-guard.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*"
+      ],
+      "css": [
+        "content/cosmetic-blocker.css"
+      ],
+      "js": [
+        "content/cosmetic-blocker.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

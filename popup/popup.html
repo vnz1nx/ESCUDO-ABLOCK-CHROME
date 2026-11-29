@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Escudo AdBlock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b35"/>
+              <stop offset="100%" stop-color="#d9381e"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 2.5L27 6.8V15.4C27 22.3 22.2 27.6 16 29.8C9.8 27.6 5 22.3 5 15.4V6.8L16 2.5Z" fill="url(#shieldGrad)"/>
+          <path d="M11.6 16.2L14.8 19.4L21.1 12.6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">Escudo AdBlock</h1>
+          <p class="brand-sub">Proteção inspirada no Brave Shields</p>
+        </div>
+      </div>
+
+      <label class="master-pill" title="Ativar ou pausar a proteção global">
+        <span class="sr-only">Ativar proteção global</span>
+        <input id="globalToggle" type="checkbox" role="switch" class="switch-input" checked>
+      </label>
+    </header>
+
+    <section class="site-card" aria-label="Status do site atual">
+      <div class="site-row">
+        <div class="site-meta">
+          <span class="site-label">Site atual</span>
+          <strong id="siteHost" class="site-host">Carregando...</strong>
+        </div>
+        <button id="siteToggleBtn" type="button" class="site-btn" disabled>
+          Escudo ativo
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span id="tabBlockedCount" class="stat-value">0</span>
+          <span class="stat-label">Bloqueados nesta aba</span>
+        </div>
+        <div class="stat-box">
+          <span id="totalBlockedCount" class="stat-value">0</span>
+          <span class="stat-label">Total bloqueado</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="reloadBanner" class="reload-banner" hidden>
+      <span>Recarregue a aba para aplicar as mudanças.</span>
+      <button id="reloadTabBtn" type="button" class="reload-btn">Recarregar</button>
+    </div>
+
+    <section class="layers-card" aria-label="Camadas de bloqueio">
+      <h2 class="section-title">Camadas de proteção</h2>
+
+      <label class="layer-row" for="layerAds">
+        <span class="layer-copy">
+          <span class="layer-name">Anúncios e Banners</span>
+          <span class="layer-desc">Redes de anúncios e banners laterais/fixos</span>
+        </span>
+        <input id="layerAds" type="checkbox" role="switch" class="switch-input" checked>
+      </label>
+
+      <label class="layer-row" for="layerYoutube">
+        <span class="layer-copy">
+          <span class="layer-name">YouTube e YouTube Music</span>
+          <span class="layer-desc">Propagandas em vídeo, áudio e feed</span>
+        </span>
+        <input id="layerYoutube" type="checkbox" role="switch" class="switch-input" checked>
+      </label>
+
+      <label class="layer-row" for="layerClickbait">
+        <span class="layer-copy">
+          <span class="layer-name">Clickbait e Pop-ups</span>
+          <span class="layer-desc">Widgets ao redor de sites e redirecionamentos</span>
+        </span>
+        <input id="layerClickbait" type="checkbox" role="switch" class="switch-input" checked>
+      </label>
+
+      <label class="layer-row" for="layerTrackers">
+        <span class="layer-copy">
+          <span class="layer-name">Rastreadores</span>
+          <span class="layer-desc">Pixels de anúncios e telemetria de terceiros</span>
+        </span>
+        <input id="layerTrackers" type="checkbox" role="switch" class="switch-input" checked>
+      </label>
+    </section>
+
+    <details class="advanced-card">
+      <summary class="advanced-summary">Regras personalizadas e sites pausados</summary>
+
+      <div class="advanced-body">
+        <form id="customDomainForm" class="domain-form" novalidate>
+          <label class="sr-only" for="customDomainInput">Domínio para bloquear</label>
+          <input
+            id="customDomainInput"
+            type="text"
+            class="domain-input"
+            placeholder="ex: ads.exemplo.com"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" class="add-btn">Bloquear</button>
+        </form>
+        <p id="formFeedback" class="feedback-msg" role="status" aria-live="polite"></p>
+
+        <div class="list-block">
+          <h3 class="list-title">Domínios bloqueados manualmente</h3>
+          <ul id="customDomainsList" class="chip-list"></ul>
+        </div>
+
+        <div class="list-block">
+          <h3 class="list-title">Sites com escudo pausado</h3>
+          <ul id="whitelistedDomainsList" class="chip-list"></ul>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
