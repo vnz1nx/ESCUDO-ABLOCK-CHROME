@@ -193,21 +193,42 @@
     }
   }
 
+  let sweepTimer = null;
+
   function scheduleSweep() {
-    if (config.paused || scanScheduled) return;
+    if (config.paused || document.hidden || scanScheduled) return;
     scanScheduled = true;
-    setTimeout(() => {
+    sweepTimer = setTimeout(() => {
+      sweepTimer = null;
       scanScheduled = false;
-      sweepPageInBatches();
-    }, 250);
+      if (!config.paused && !document.hidden) {
+        sweepPageInBatches();
+      }
+    }, 450);
   }
 
   function startObserver() {
     if (!document.body) return;
-    const observer = new MutationObserver(() => {
-      scheduleSweep();
+    const observer = new MutationObserver((mutations) => {
+      if (config.paused || document.hidden) return;
+      for (const m of mutations) {
+        if (m.addedNodes && m.addedNodes.length > 0) {
+          scheduleSweep();
+          break;
+        }
+      }
     });
     observer.observe(document.body, { childList: true, subtree: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !config.paused) {
+        scheduleSweep();
+      } else if (sweepTimer) {
+        clearTimeout(sweepTimer);
+        sweepTimer = null;
+        scanScheduled = false;
+      }
+    });
   }
 
   loadConfig();

@@ -4,3 +4,7 @@ _metadata/
 *.zip
 .DS_Store
 Thumbs.db
+
+# Proteção adicional (contexto/segredos)
+.env
+.env.*

@@ -189,29 +189,64 @@
     }
   }
 
-  function scheduleScan() {
-    if (!isActive || domScanScheduled) return;
+  let domScanTimer = null;
+  let adCheckInterval = null;
+
+  function scheduleScan(delayMs = 220) {
+    if (!isActive || document.hidden || domScanScheduled) return;
     domScanScheduled = true;
-    requestAnimationFrame(() => {
-      domScanScheduled = false;
-      handleActiveVideoAd();
-      cleanAdNodesInBatches();
-    });
+    domScanTimer = setTimeout(() => {
+      domScanTimer = null;
+      requestAnimationFrame(() => {
+        domScanScheduled = false;
+        if (!isActive || document.hidden) return;
+        handleActiveVideoAd();
+        cleanAdNodesInBatches();
+      });
+    }, delayMs);
   }
 
   function startObserver() {
-    const target = document.documentElement || document.body;
+    const target = document.body || document.documentElement;
     if (!target) return;
 
-    const observer = new MutationObserver(() => {
-      scheduleScan();
+    const observer = new MutationObserver((mutations) => {
+      if (!isActive || document.hidden) return;
+      let playerClassChanged = false;
+      let hasAddedNodes = false;
+      for (const m of mutations) {
+        if (m.type === 'attributes') {
+          const el = m.target;
+          if (el instanceof Element && (el.id === 'movie_player' || el.classList.contains('html5-video-player'))) {
+            playerClassChanged = true;
+            break;
+          }
+        } else if (m.addedNodes && m.addedNodes.length > 0) {
+          hasAddedNodes = true;
+        }
+      }
+      if (playerClassChanged) {
+        handleActiveVideoAd();
+      } else if (hasAddedNodes) {
+        scheduleScan(240);
+      }
     });
     observer.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 
-    // Verificação leve para mudanças de estado durante anúncios em vídeo/áudio
-    setInterval(() => {
-      if (isActive) handleActiveVideoAd();
-    }, 400);
+    // Fallback leve apenas com aba visível (pausa automaticamente em abas ocultas)
+    adCheckInterval = setInterval(() => {
+      if (isActive && !document.hidden) handleActiveVideoAd();
+    }, 1000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isActive) {
+        scheduleScan(80);
+      } else if (domScanTimer) {
+        clearTimeout(domScanTimer);
+        domScanTimer = null;
+        domScanScheduled = false;
+      }
+    });
   }
 
   loadConfig();

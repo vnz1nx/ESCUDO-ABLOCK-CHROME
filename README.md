@@ -43,3 +43,11 @@ Extensão bloqueadora de anúncios inspirada no **Brave Shields**, feita em **Ma
 - `content/` — Scripts e CSS para YouTube/YT Music, filtros cosméticos e guarda contra pop-ups/redirecionamentos.
 - `popup/` — Interface estilo Brave Shields (tema claro/escuro automático).
 - `icons/` — Ícones PNG (`16×16`, `48×48`, `128×128`) gerados por `scripts/generate-icons.mjs`.
+
+---
+
+## Propriedade Intelectual e Direitos Autorais
+
+**Copyright © 2026 Marcos Vinicius Goncalves Piedade (vnz1nxz). Todos os direitos reservados.**
+
+Todo o código-fonte, arquitetura, design, interface e ativos originais deste projeto são de propriedade intelectual exclusiva de **Marcos Vinicius Goncalves Piedade (vnz1nxz)**. É proibida a cópia, redistribuição, modificação ou uso comercial/não comercial por terceiros sem autorização prévia e por escrito do titular. Consulte o arquivo [LICENSE](./LICENSE) para os termos completos.
